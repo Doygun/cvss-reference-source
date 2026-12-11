@@ -1,0 +1,14 @@
+v31_sources,matches_nist_vector,matches_publisher_vector,n
+nist,True,False,2656
+nist+other,True,False,3187
+nist+publisher,False,False,1
+nist+publisher,False,True,35
+nist+publisher,True,False,9669
+nist+publisher,True,True,3021
+nist+publisher+other,False,True,1
+nist+publisher+other,True,False,128
+nist+publisher+other,True,True,21
+none,False,False,452
+other,False,False,6215
+publisher,False,True,10775
+publisher+other,False,True,164

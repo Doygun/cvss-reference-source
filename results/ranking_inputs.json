@@ -1,0 +1,14 @@
+{
+  "upstream": "6b3322205585137d273ee2bf9c5a8b3460da982f",
+  "hashes": {
+    "lr_direct": "08826c925bbcd4afd18db49b8b0ffca08dd6806014584318a16dd7571d64159a",
+    "phi35_lora_direct_test": "04bc1fe533285aff03c8b86bb0ac5d3ac4eaadc7bc48428a735af5d41fa7ee75",
+    "lr_bal_direct": "7b2a5475a4dd633dec873170c4374541c810a3ad5825e719874264202f49e6e2",
+    "rf_direct": "203c650875286cbc29a36d70ac3c4d7920d4bbe21f8537f151874e68785e4334",
+    "lr_formula": "5e71bb5854a857eeb9f89934741ed7099f2a283fc6760602f8d6fd3f05f85adb",
+    "lr_bal_formula": "5e81be555e3d50fafe6cc8e15d646830df56462afa2d0a9a559213b720292962",
+    "rf_formula": "d80865aba650168af12518839c457fff3ae0258649e66331371af27f2a17beea",
+    "phi35_lora_formula_test": "16a95efa27a8c8eb85d6549796dcedfbb2893449279a34038284245ff13e58a5"
+  },
+  "archive_sha256": "1b4ddebe614c1bb7f29d7501a31f4e458371bf05d61fea0f4dd9d3a36f44bae7"
+}

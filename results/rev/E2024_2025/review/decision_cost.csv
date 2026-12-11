@@ -1,0 +1,5 @@
+cohort,reference,A,B,fn_a,fn_b,fp_a,fp_b,avoided_fn,extra_fp,break_even_fn_to_fp
+paired_cases.csv,publisher,lr,phi,1561,1144,2931,3399,417,468,1.1223021582733812
+paired_cases.csv,nist,lr,phi,1227,551,1190,1399,676,209,0.3091715976331361
+temporal_cases.csv,publisher,trained_publisher,trained_nist,1154,736,550,1486,418,936,2.2392344497607657
+temporal_cases.csv,nist,trained_publisher,trained_nist,1803,813,269,633,990,364,0.36767676767676766

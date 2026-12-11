@@ -1,0 +1,5 @@
+model,reference,n,correct,accuracy
+lr_direct,publisher,12861,6319,0.4913303786641785
+lr_direct,nist,12861,8859,0.688826685327735
+phi35_lora_direct_test,publisher,12861,5941,0.4619391960189721
+phi35_lora_direct_test,nist,12861,9269,0.7207060104190965

@@ -1,0 +1,12 @@
+{
+  "paired_cases.csv": {
+    "n": 12876,
+    "same_class": 7238,
+    "inter_agency_agreement": 0.5621310966138552
+  },
+  "temporal_cases.csv": {
+    "n": 5178,
+    "same_class": 2254,
+    "inter_agency_agreement": 0.43530320587099264
+  }
+}

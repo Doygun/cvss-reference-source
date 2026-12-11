@@ -1,0 +1,11 @@
+component_group,n,tier_changed,high_boundary_changed,phi_minus_lr_correct_publisher,phi_minus_lr_correct_nist,gap_change_correct_count
+attack_complexity,472,231,114,-18,41,59
+attack_vector,70,32,24,-7,7,14
+availability,1098,417,366,-26,34,60
+confidentiality,328,220,175,-43,31,74
+identical,3042,0,0,22,22,0
+integrity,180,45,31,7,18,11
+multiple,5562,4146,2792,-258,174,432
+privileges_required,514,239,112,-108,53,161
+scope,524,232,42,59,29,-30
+user_interaction,1086,76,57,-7,0,7

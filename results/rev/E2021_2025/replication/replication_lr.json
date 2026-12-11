@@ -1,0 +1,23 @@
+{
+  "n": 625,
+  "publishers": 23,
+  "accuracy": {
+    "p>p": 0.552,
+    "p>n": 0.5552,
+    "n>p": 0.5296,
+    "n>n": 0.6016
+  },
+  "gap_p": -0.0224,
+  "gap_n": 0.0464,
+  "interaction": 0.0688,
+  "cluster_low": -0.005906683539557554,
+  "cluster_high": 0.13800581665598813,
+  "inter_agency": 0.4576,
+  "largest_publisher_removed": {
+    "interaction_low": -0.022390155961764212,
+    "interaction_high": 0.10052945997239475
+  },
+  "draws": 10000,
+  "seed": 42,
+  "definition": "rev-q2/YINELEME_TANIMI.md"
+}

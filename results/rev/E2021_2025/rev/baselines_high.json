@@ -1,0 +1,40 @@
+{
+  "test2026_publisher_class_share": {
+    "MEDIUM": 0.4731556585554268,
+    "HIGH": 0.35399768250289687,
+    "LOW": 0.0992661259173426,
+    "CRITICAL": 0.07010428736964079,
+    "NONE": 0.0034762456546929316
+  },
+  "always_HIGH_publisher": {
+    "accuracy": 0.35399768250289687,
+    "macro_recall": 0.2,
+    "n": 5178
+  },
+  "always_MEDIUM_publisher": {
+    "accuracy": 0.4731556585554268,
+    "macro_recall": 0.2,
+    "n": 5178
+  },
+  "test2026_nist_class_share": {
+    "HIGH": 0.4157976052529934,
+    "MEDIUM": 0.3773657782927771,
+    "CRITICAL": 0.18791039011201235,
+    "LOW": 0.01892622634221707
+  },
+  "always_HIGH_nist": {
+    "accuracy": 0.4157976052529934,
+    "macro_recall": 0.25,
+    "n": 5178
+  },
+  "always_MEDIUM_nist": {
+    "accuracy": 0.3773657782927771,
+    "macro_recall": 0.25,
+    "n": 5178
+  },
+  "replication_inter_agency": {
+    "n": 625,
+    "same_class": 286,
+    "inter_agency_agreement": 0.4576
+  }
+}

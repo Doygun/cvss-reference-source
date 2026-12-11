@@ -1,0 +1,158 @@
+{
+  "definition": "CVE kimlik yılı 2021-2025 ve yayın yılı 2021-2025, 31 Aralık 2025 arşivi c778af07, iki kaynak, CVSS 3.1, temporal.cohort filtreleri",
+  "n_before_heldout_text_removal": 46776,
+  "removed_matching_test_or_replication_text": 28,
+  "n": 46748,
+  "publishers": 275,
+  "by_publication_year": {
+    "2021": 4953,
+    "2022": 6764,
+    "2023": 13442,
+    "2024": 13116,
+    "2025": 8473
+  },
+  "by_id_year": {
+    "2021": 6240,
+    "2022": 7644,
+    "2023": 13461,
+    "2024": 12139,
+    "2025": 7264
+  },
+  "class_distribution": {
+    "publisher": {
+      "2021": {
+        "MEDIUM": 2015,
+        "HIGH": 2206,
+        "CRITICAL": 428,
+        "LOW": 304
+      },
+      "2022": {
+        "HIGH": 2358,
+        "MEDIUM": 3247,
+        "CRITICAL": 549,
+        "LOW": 608,
+        "NONE": 2
+      },
+      "2023": {
+        "LOW": 982,
+        "MEDIUM": 7194,
+        "HIGH": 4240,
+        "CRITICAL": 1022,
+        "NONE": 4
+      },
+      "2024": {
+        "MEDIUM": 7398,
+        "HIGH": 3837,
+        "CRITICAL": 872,
+        "LOW": 1003,
+        "NONE": 6
+      },
+      "2025": {
+        "MEDIUM": 4242,
+        "HIGH": 2817,
+        "LOW": 1092,
+        "CRITICAL": 320,
+        "NONE": 2
+      }
+    },
+    "nist": {
+      "2021": {
+        "MEDIUM": 2011,
+        "HIGH": 2289,
+        "CRITICAL": 537,
+        "LOW": 116
+      },
+      "2022": {
+        "MEDIUM": 2798,
+        "HIGH": 2770,
+        "CRITICAL": 968,
+        "LOW": 228
+      },
+      "2023": {
+        "HIGH": 5330,
+        "MEDIUM": 6104,
+        "CRITICAL": 1781,
+        "LOW": 227
+      },
+      "2024": {
+        "HIGH": 4509,
+        "MEDIUM": 6298,
+        "CRITICAL": 2103,
+        "LOW": 206
+      },
+      "2025": {
+        "MEDIUM": 3107,
+        "HIGH": 2669,
+        "CRITICAL": 2548,
+        "LOW": 149
+      }
+    }
+  },
+  "overall": {
+    "publisher": {
+      "HIGH": 15458,
+      "LOW": 3989,
+      "MEDIUM": 24096,
+      "CRITICAL": 3191,
+      "NONE": 14
+    },
+    "nist": {
+      "MEDIUM": 20318,
+      "HIGH": 17567,
+      "CRITICAL": 7937,
+      "LOW": 926
+    }
+  },
+  "e2024_reproduction": {
+    "subset": 11096,
+    "old": 11096,
+    "equal": true,
+    "only_new": 0,
+    "only_old": 0
+  },
+  "leakage": {
+    "id_test": 0,
+    "id_repl": 0,
+    "text_test": 0,
+    "text_repl": 0
+  },
+  "flow": {
+    "train": {
+      "raw": 159897,
+      "eligible_dates_status": 155639,
+      "publisher_reference": 46928,
+      "both_sources": 46928,
+      "eligible_text": 46776
+    },
+    "old": {
+      "raw": 38902,
+      "eligible_dates_status": 32672,
+      "publisher_reference": 11135,
+      "both_sources": 11135,
+      "eligible_text": 11096
+    },
+    "test": {
+      "raw": 101299,
+      "eligible_dates_status": 65367,
+      "publisher_reference": 43026,
+      "eligible_text": 39917,
+      "both_sources": 5210
+    },
+    "repl": {
+      "raw": 105720,
+      "eligible_dates_status": 33860,
+      "publisher_reference": 22763,
+      "eligible_text": 21104,
+      "both_sources": 626
+    }
+  },
+  "replication": {
+    "archive": "217a643ba6b9baa9574e9fbcb85347c1b0ce5229",
+    "archive_time": "2026-12-08T09:06:05Z",
+    "published_from": "2026-10-01",
+    "published_to_exclusive": "2026-12-01",
+    "publisher_n": 21103,
+    "paired_n": 625,
+    "removed_matching_train_text": 1
+  }
+}

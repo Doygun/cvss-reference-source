@@ -1,0 +1,31 @@
+{
+  "training_cutoff": "2026-01-01",
+  "test_end_exclusive": "2026-10-01",
+  "flow": {
+    "2024": {
+      "raw": 38902,
+      "eligible_dates_status": 32672,
+      "publisher_reference": 11135,
+      "both_sources": 11135,
+      "eligible_text": 11096
+    },
+    "2026": {
+      "raw": 101299,
+      "eligible_dates_status": 65367,
+      "publisher_reference": 43026,
+      "eligible_text": 39917,
+      "both_sources": 5210,
+      "publisher_after_train_text_exclusion": 39916,
+      "paired_after_train_text_exclusion": 5178
+    }
+  },
+  "train_n": 11096,
+  "train_publishers": 186,
+  "test_publishers": 114,
+  "training_commit": "c778af07d2fa184d31154d5a51607eb7ee939409",
+  "training_sha256": "01b95c345f4572a0b145d70188b4f97c3ae8ce291ca3419438bca8650b24aa62",
+  "test_sha256": "6084f8234a931de6914c8f80c061da68eabacb489ab710a8121a5c76bdc4912b",
+  "numpy": "2.4.4",
+  "sklearn": "1.8.0",
+  "seed": 42
+}
