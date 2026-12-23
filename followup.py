@@ -9,7 +9,7 @@ from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
-from fetch import RAW, FILES, digest
+from fetch import valid_input, RAW, digest
 from pilot import RESULTS, classify, feed_items, write_table
 
 REVISIONS = {
@@ -63,7 +63,7 @@ def at_day90(task):
 
 def run():
     path = RAW/"CVE-2026.json.xz"
-    if digest(path) != FILES[path.name][1]:
+    if not valid_input(path):
         raise ValueError("2026 arşiv özeti")
     frame = defaultdict(list)
     for row in feed_items(path):

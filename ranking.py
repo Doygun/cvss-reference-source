@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from fetch import COMMIT, FILES, RAW, UP, digest
+from fetch import valid_input, COMMIT, RAW, UP, digest
 from pilot import COMPONENTS, MODELS, PREDICTION_HASH, RESULTS, TIERS, classify, feed_items, write_table
 
 SOURCES = ("publisher", "nist")
@@ -78,7 +78,7 @@ def load_system(name):
 
 def run(out):
     path = RAW/"CVE-2024.json.xz"
-    if digest(path) != FILES[path.name][1]:
+    if not valid_input(path):
         raise ValueError("2024 kesiti değişmiş")
     systems, hashes = {}, {}
     for model in (*MODELS, *EXTRA):
@@ -142,7 +142,7 @@ def run(out):
                   v["invalid"],v["flagged"],v["false_high"],v["false_high"]/(v["n"]-v["high"]))
                  for (m,s),v in scores.items()])
     (out/"ranking_inputs.json").write_text(json.dumps(dict(upstream=COMMIT, hashes=hashes,
-                archive_sha256=FILES[path.name][1]),indent=2),encoding="utf8")
+                archive_sha256=digest(path)),indent=2),encoding="utf8")
 
 if __name__ == "__main__":
     RESULTS.mkdir(exist_ok=True)

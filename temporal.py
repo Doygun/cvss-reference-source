@@ -12,7 +12,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 
-from fetch import FILES, RAW, digest
+from fetch import valid_input, RAW, digest
 from history import archive, records, REVISIONS
 from pilot import RESULTS, classify, feed_items, standardized_rows, write_table
 from ranking import HIGH, SOURCES, cluster_summary, paired_counts
@@ -42,7 +42,7 @@ def estimate_from_selected(selection, models):
 
 def cohort(year, stats):
     path = RAW/f"CVE-{year}.json.xz"
-    if year == 2026 and digest(path) != FILES[path.name][1]:
+    if year == 2026 and not valid_input(path):
         raise ValueError(f"Kesit özeti: {path}")
     stream = records("training") if year == 2024 else feed_items(path)
     for c in stream:
@@ -160,7 +160,7 @@ def evaluate(out):
     info = dict(training_cutoff=CUTOFF,test_end_exclusive=TEST_END,flow=flow,train_n=len(train),
                 train_publishers=len({r[1] for r in train}),test_publishers=len(cells),
                 training_commit=REVISIONS["training"],training_sha256=digest(archive("training")),
-                test_sha256=FILES["CVE-2026.json.xz"][1],numpy=np.__version__,sklearn=sklearn.__version__,seed=42)
+                test_sha256=digest(RAW/"CVE-2026.json.xz"),numpy=np.__version__,sklearn=sklearn.__version__,seed=42)
     (out/"temporal_manifest.json").write_text(json.dumps(info,indent=2),encoding="utf8")
 
 if __name__ == "__main__":

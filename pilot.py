@@ -10,7 +10,7 @@ from datetime import date
 from pathlib import Path
 from uuid import uuid4
 
-from fetch import COMMIT, FILES, KEV_COMMIT, RAW, RELEASE, ROOT, UP, digest
+from fetch import valid_input, COMMIT, FILES, KEV_COMMIT, RAW, RELEASE, ROOT, UP, digest
 
 RESULTS = Path(os.environ["F2_RESULTS"]) if os.environ.get("F2_RESULTS") else ROOT / "results"
 MODELS = ("lr_direct", "phi35_lora_direct_test")
@@ -144,7 +144,7 @@ def standardized_rows(cells, models=MODELS):
 
 def analyze(out):
     hashes = {name: digest(RAW / name) for name in FILES}
-    if any(hashes[name] != spec[1] for name, spec in FILES.items()):
+    if any(not valid_input(RAW / name, hashes[name]) for name in FILES):
         raise ValueError("Girdi özeti farklı. fetch.py kayıtlarını kontrol edin.")
     kev = {r["cveID"]: date.fromisoformat(r["dateAdded"])
            for r in json.loads((RAW / "kev.json").read_text(encoding="utf-8"))["vulnerabilities"]}

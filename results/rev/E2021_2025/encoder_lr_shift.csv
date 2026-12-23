@@ -1,0 +1,13 @@
+period,encoder,training_source,n,publishers,gap_publisher,gap_nist,shift,low,high
+Jan-Sep 2026,RoBERTa,publisher,5178,114,0.6244,0.0322,-0.5922,-5.7039,3.4999
+Jan-Sep 2026,RoBERTa,nist,5178,114,-1.9119,4.3582,6.2701,2.3475,10.9664
+Jan-Sep 2026,SecureBERT,publisher,5178,114,1.7961,-0.9012,-2.6973,-7.1913,1.3798
+Jan-Sep 2026,SecureBERT,nist,5178,114,-1.2102,5.3109,6.5212,2.1047,10.7504
+Jan-Sep 2026,ModernBERT,publisher,5178,114,-0.7854,-2.9291,-2.1437,-5.0887,0.7258
+Jan-Sep 2026,ModernBERT,nist,5178,114,-1.2617,2.1501,3.4119,-0.7636,7.5146
+Oct-Nov 2026,RoBERTa,publisher,625,23,0.7467,2.1867,1.44,-2.656,6.1252
+Oct-Nov 2026,RoBERTa,nist,625,23,-7.9467,6.0267,13.9733,5.6921,22.3969
+Oct-Nov 2026,SecureBERT,publisher,625,23,0.0533,2.56,2.5067,-3.816,8.6207
+Oct-Nov 2026,SecureBERT,nist,625,23,-6.4,6.4533,12.8533,5.2597,20.0822
+Oct-Nov 2026,ModernBERT,publisher,625,23,-2.1333,-2.9867,-0.8533,-5.4138,4.7619
+Oct-Nov 2026,ModernBERT,nist,625,23,-7.6267,4.32,11.9467,6.6377,18.4963
