@@ -1,6 +1,6 @@
 """Evaluate frozen direct predictions against publisher, CISA-ADP and NIST classes.
 
-Run from F2 with python cisa_reference.py. Agreements are percentages. Gaps
+Run from the repository root with python cisa_reference.py. Agreements are percentages. Gaps
 (Phi minus LR), shifts (NIST gap minus initial gap) and intervals are in pp.
 """
 import csv
