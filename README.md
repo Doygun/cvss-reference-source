@@ -136,3 +136,7 @@ The drawing code uses the bundled font files for text metrics. They are derived 
 - CISA Known Exploited Vulnerabilities: https://github.com/cisagov/kev-data
 
 The record-level results contain values derived from these sources. Their licenses apply to those values.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The license does not cover the bundled fonts and icons or the values in `results/` that come from the data sources above. Those keep their own licenses.
