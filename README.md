@@ -1,22 +1,25 @@
-# How the Reference Source Changes Comparisons of CVSS Severity Models
+# The Effect of Label Sources on Model Comparisons in CVSS Severity Prediction
 
 This repository reproduces comparisons of fixed CVSS 3.1 predictions under publisher, CISA-ADP and NIST ratings. For each pair, the shift is the Phi minus LR agreement gap under NIST minus the gap under the initial reference. The two pairs cover different records. The comparison of their shifts is descriptive.
 
-## Reproduce the two paired analyses
+## Reproduce the paired analyses
 
-Run these commands from the repository root after installing the requirements. Both analyses use 10,000 publisher-cluster bootstrap draws with seed 42. Neither requires training a model.
+Run these commands from the repository root after installing the requirements. All three analyses use 10,000 publisher-cluster bootstrap draws with seed 42. None requires training a model.
 
 ```sh
 python -m pip install -r requirements.txt
 python encoder_lr_shift.py
 python fetch.py
 python cisa_reference.py
+python paired_contrasts.py
 python -m unittest discover
 ```
 
 The encoder analysis reads the 18 saved runs in `results/rev/_AB/` and the paired LR predictions for January–September and October–November 2026. Its CSV preserves four decimals. Figure 5 uses two decimals for plotting.
 
 The reference analysis checks the original comparisons in `results/paired_cases.csv` and `results/review/publisher_sensitivity.csv` before writing results. It identifies CISA-ADP by `134c704f-9b21-4f2e-91b3-4a467353bcc0`. It also repeats the comparison without publisher scores and after omitting the two largest publishers in the CISA-ADP cohort. Agreement is in percent. Gaps, shifts and their 95% intervals are in percentage points.
+
+`paired_contrasts.py` compares shifts within the same bootstrap draws. It covers direct against formula-derived classes on the 2024 records and NIST training against publisher training on the 2026 records. These contrasts were specified after the original results had been inspected.
 
 If the two December release assets return HTTP 404, `fetch.py` rebuilds the missing feeds from the FKIE Git tag `v2026.12.02-010015` and verifies the uncompressed JSON digests. If you already have the verified inputs, set `CVSS_DATA_DIR` to the directory containing `raw/` and `upstream/` and skip the download.
 
@@ -60,6 +63,7 @@ The revision analyses use `rev_data.py`, `rev_train.py`, `rev_run_lr.sh`, `rev_a
 |---|---|
 | `encoder_lr_shift.py` | `results/rev/E2021_2025/encoder_lr_shift.csv` |
 | `cisa_reference.py` | `results/cisa_reference.csv` |
+| `paired_contrasts.py` | `results/paired_contrasts.csv` |
 | `pilot.py` | `results/accuracy.csv`, `coverage.csv`, `standardized.csv`, `publisher_cells.csv`, `reference_agreement.csv`, `manifest.json` |
 | `ranking.py` | `results/paired_cases.csv`, `paired_curve.csv`, `paired_switch.csv`, `paired_omit_publisher.csv`, `paired_publication_year.csv`, `component_groups.csv`, `system_comparison.csv` |
 | `benchmark_snapshot.py` | `results/october_snapshot.csv`, `october_scores.csv` |
@@ -79,30 +83,31 @@ The revision analyses use `rev_data.py`, `rev_train.py`, `rev_run_lr.sh`, `rev_a
 
 ## Tables and result files
 
-Paths below are relative to `results/`. The prefix `E/` stands for `rev/E2021_2025/`.
+Table 1 lists earlier studies and has no result file. Paths below are relative to `results/`. The prefix `E/` stands for `rev/E2021_2025/`.
 
 | Table | Analysis | Inputs |
 |---|---|---|
-| 1 | Cohort sizes | `manifest.json`, `train_expanded_summary.json`, `E/temporal_manifest.json`, `cisa_reference.csv` |
-| 2 | Agreement and miss rates | `rev/table2.csv` |
-| 3 | Publisher composition | `review/paired_interaction.csv`, `review/publisher_sensitivity.csv` |
-| 4 | Publisher omissions | `review/publisher_sensitivity.csv` |
-| 5 | Agreement by reference concordance | Group `paired_cases.csv` by equality of the two reference classes |
-| 6 | Eight systems | `system_comparison.csv` |
-| 7 | Publisher and CISA-ADP comparisons with NIST | `cisa_reference.csv` |
-| 8 | Equal review budgets | `rev/capacity_curve_10k.csv`, `review/fixed_workload.csv` |
-| 9 | CVSS component differences | `component_groups.csv` |
-| 10 | LR by training source | `E/temporal_scores.csv`, `E/rev/macro_f1_current.csv` |
-| 11 | Baselines | `E/temporal_controls.csv`, `E/rev/baselines_high.json` |
-| 12 | Training source and architecture | `E/colab/deneyB.csv`, `E/colab/deneyA.csv`, `E/rev/macro_f1_encoders.csv`, `E/review/paired_interaction.csv` |
-| 13 | Zero-shot models | `E/colab/deneyA.csv` |
-| 14 | Coverage by publisher | `E/temporal_standardized.csv` |
+| 2 | Cohort sizes | `manifest.json`, `train_expanded_summary.json`, `E/temporal_manifest.json`, `cisa_reference.csv` |
+| 3 | Agreement and miss rates | `rev/table2.csv` |
+| 4 | Publisher composition | `review/paired_interaction.csv`, `review/publisher_sensitivity.csv` |
+| 5 | Publisher omissions | `review/publisher_sensitivity.csv` |
+| 6 | Agreement by reference concordance | Group `paired_cases.csv` by equality of the two reference classes |
+| 7 | Eight systems | `system_comparison.csv` |
+| 8 | Publisher and CISA-ADP comparisons with NIST | `cisa_reference.csv` |
+| 9 | Equal review budgets | `rev/capacity_curve_10k.csv`, `review/fixed_workload.csv` |
+| 10 | CVSS component differences | `component_groups.csv` |
+| 11 | LR by training source | `E/temporal_scores.csv`, `E/rev/macro_f1_current.csv` |
+| 12 | Baselines | `E/temporal_controls.csv`, `E/rev/baselines_high.json` |
+| 13 | Training source and architecture | `E/colab/deneyB.csv`, `E/colab/deneyA.csv`, `E/rev/macro_f1_encoders.csv`, `E/review/paired_interaction.csv` |
+| 14 | Zero-shot models | `E/colab/deneyA.csv` |
+| 15 | Coverage by publisher | `E/temporal_standardized.csv` |
 | S1 | Interactions in 14 settings | `review/paired_interaction.csv`, `review/publisher_sensitivity.csv`, `E/review/paired_interaction.csv`, `colab/deneyB.csv`, `E/colab/deneyB.csv`, `E/replication/replication_encoders.csv` |
 | S2 | Content gaps with and without VulDB | `E/colab/deneyA.csv` |
+| S3 | Paired comparisons | `paired_contrasts.csv` |
 
 ## Figures
 
-Run from the repository root. The scripts write SVGs under `makale/figure_code/svg/`. Set `RESULTS` only to override the default results directory. The filenames retain their original numbering.
+Run from the repository root. The scripts write SVGs under `makale/figure_code/svg/`. Set `RESULTS` only to override the default results directory. The filenames retain their original numbering. The layouts of Figures 1, 3 and S3 were adjusted by hand after export.
 
 ```sh
 python makale/figure_code/fig1.py

@@ -1,0 +1,13 @@
+sample,contrast,n,publishers,estimate,low,high
+2024 IDs,direct shift,12876,196,6.1199,2.3399,9.4973
+2024 IDs,formula shift,12876,196,1.1184,-0.9725,2.7466
+2024 IDs,direct minus formula shift,12876,196,5.0016,2.3459,7.318
+2024 IDs,"LR formula minus direct, publisher",12876,196,-4.6831,-7.4075,-1.629
+2024 IDs,"LR formula minus direct, NIST",12876,196,0.3262,-1.0872,1.5467
+2024 IDs,"macro F1 shift, four classes, direct",12876,196,7.6185,4.7386,10.7358
+Jan-Sep 2026,"RoBERTa, NIST-trained minus publisher-trained shift",5178,114,6.8624,3.7518,10.5288
+Jan-Sep 2026,"SecureBERT, NIST-trained minus publisher-trained shift",5178,114,9.2185,6.6222,12.566
+Jan-Sep 2026,"ModernBERT, NIST-trained minus publisher-trained shift",5178,114,5.5556,2.8735,9.4722
+Oct-Nov 2026,"RoBERTa, NIST-trained minus publisher-trained shift",625,23,12.5333,6.1124,18.1354
+Oct-Nov 2026,"SecureBERT, NIST-trained minus publisher-trained shift",625,23,10.3467,5.6638,14.1434
+Oct-Nov 2026,"ModernBERT, NIST-trained minus publisher-trained shift",625,23,12.8,8.4122,16.1934
